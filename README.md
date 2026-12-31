@@ -2,9 +2,13 @@
 
 **English** · [Русский](README.ru.md)
 
-Poise is a collection of **18 cursor themes** in nine accent colors. The goal is to give each platform a complete set of standard pointers, all drawn from scratch in a consistent style. Each theme includes **47 cursors on Linux, 17 on Windows and 41 on macOS**.
+Poise is a cursor collection for Linux, Windows and macOS. Nine accent colors in light and dark variants give you 18 themes.
 
-Raster sizes range from 16 to 128 px on Linux, 32 to 256 px on Windows and 32 to 320 px on macOS, depending on the cursor. The Linux package also includes scalable SVGs for KDE Plasma.
+Poise originally drew inspiration from [Future Cursors](https://github.com/yeyushengfan258/Future-cursors) by **yeyushengfan258**. The project also maintains Future Original and Future Legacy across all three platforms, preserving the original artist’s vision.
+
+## Features
+
+Each Poise theme includes 47 pointers for Linux, 17 for Windows and 41 for macOS. The three platforms share the same artwork and animations.
 
 <details open>
 <summary><strong>Poise</strong></summary>
@@ -16,8 +20,6 @@ Raster sizes range from 16 to 128 px on Linux, 32 to 256 px on Windows and 32 to
 ![Poise Amber cursor set and all nine light and dark pairs](Assets/Previews/Poise/Poise_Cursors.png)
 
 </details>
-
-Poise originally drew inspiration from [Future Cursors](https://github.com/yeyushengfan258/Future-cursors) by **yeyushengfan258**. The project also maintains Future Original and Future Legacy across all three platforms, preserving the original artist’s vision.
 
 <details>
 <summary><strong>Future Original</strong></summary>
@@ -41,9 +43,16 @@ Poise originally drew inspiration from [Future Cursors](https://github.com/yeyus
 
 </details>
 
-## Features
+### Editions and colors
 
-### Cursors per theme
+| Edition | Themes | Accents in light and dark themes | Cursor differences |
+| --- | ---: | --- | --- |
+| Poise | 18 | • **Crimson** (bright red)<br>• **Copper** (burnt orange)<br>• **Amber** (golden orange)<br>• **Peridot** (olive green)<br>• **Emerald** (sea green)<br>• **Viridian** (teal)<br>• **Azure** (blue)<br>• **Amethyst** (violet)<br>• **Slate** (cool gray) | On Windows, link, location and person each have a distinct pointer. Future uses one pointer for all three |
+| Future Original | 10 | • **Amber** (golden yellow)<br>• **Cyan** (turquoise blue)<br>• **Graphite** (dark gray)<br>• **Scarlet** (orange-red)<br>• **Violet** (blue-violet) | Triangular direction markers with a dot |
+| Future Legacy | 10 | Same as Future Original | 23 classic shapes, including stem arrows and I-beams |
+
+<details>
+<summary>Cursors per theme</summary>
 
 | Group | Linux | Windows | macOS | Use |
 | --- | ---: | ---: | ---: | --- |
@@ -63,15 +72,18 @@ Poise originally drew inspiration from [Future Cursors](https://github.com/yeyus
 | Finger counting | — | — | 3 | **Poise only** · Animations for 0 → 5, 5 → 0 and 0 → 5 → 0 |
 | **Total** | **47** | **17** | **41** | macOS has 41 cursors in Poise and 36 in Future. Windows counts all 17 scheme roles |
 
-### Editions and colors
+</details>
 
-| Edition | Themes | Accents in light and dark themes | Cursor differences |
-| --- | ---: | --- | --- |
-| Poise | 18 | • **Crimson** (bright red)<br>• **Copper** (burnt orange)<br>• **Amber** (golden orange)<br>• **Peridot** (olive green)<br>• **Emerald** (sea green)<br>• **Viridian** (teal)<br>• **Azure** (blue)<br>• **Amethyst** (violet)<br>• **Slate** (cool gray) | On Windows, link, location and person each have a distinct pointer. Future uses one pointer for all three |
-| Future Original | 10 | • **Amber** (golden yellow)<br>• **Cyan** (turquoise blue)<br>• **Graphite** (dark gray)<br>• **Scarlet** (orange-red)<br>• **Violet** (blue-violet) | Triangular direction markers with a dot |
-| Future Legacy | 10 | Same as Future Original | 23 classic shapes, including stem arrows and I-beams |
+## System requirements
 
-## Platforms
+Linux requires an Xcursor-compatible desktop. Scalable SVGs target KDE Plasma 6.2 or later on Wayland. Windows uses the system pointer scheme. macOS requires Mousecape.
+
+### Compatibility
+
+Raster sizes range from 16 to 128 px on Linux, 32 to 256 px on Windows and 32 to 320 px on macOS, depending on the cursor. The Linux package also includes scalable SVGs for KDE Plasma.
+
+<details>
+<summary>Formats, sizes and animation</summary>
 
 The figures below describe default builds from `main`. Counts are per theme. Linux aliases and repeated Mousecape mappings do not add to the cursor count.
 
@@ -82,6 +94,8 @@ The figures below describe default builds from `main`. Counts are per theme. Lin
 | macOS · Mousecape `.cape` | 32 pt canvas, fixed hotspot at 1×, 2×, 5× and 10× (32, 64, 160 and 320 px) | 41 cursors, 5 animated, 51 mappings | 36 cursors, 2 animated, 45 mappings |
 | Loading animations | Wait and Working in Background | 2.15 s per cycle, 129 frames on Linux and Windows, 24 on macOS | 23 frames per cycle on all platforms |
 
+</details>
+
 <details>
 <summary>Package layout and metadata</summary>
 
@@ -90,29 +104,37 @@ The figures below describe default builds from `main`. Counts are per theme. Lin
 
 </details>
 
-## Operations
-
-### Installation
+## Installation
 
 In [Releases](https://github.com/CTravkin/Poise_Cursor/releases), choose Poise Cursor or Future Cursors. Under **Assets**, download the archive for your edition and platform. Installation is the same for all editions.
 
-#### Linux
+### Linux
 
-1. Extract `*_Linux_X.Y.Z.tar.gz` on Linux to preserve symbolic links.
-2. Copy the entire folder containing `index.theme` to `~/.icons/` without `sudo`. Move any previous copy out first. Run the commands from the directory containing the extracted themes. Replace `Poise-Amber-Dark` with the desired folder name.
+The `*_Linux_X.Y.Z.tar.gz` archive contains the theme files and symbolic links to the cursor images.
+
+> [!IMPORTANT]
+> Extract the archive on Linux and preserve symbolic links when copying the theme. Missing links can cause some pointers to fall back to the system default.
+
+1. Copy the entire folder containing `index.theme` to `~/.icons/` without `sudo`. Move any previous copy out first. Run the commands from the directory containing the extracted themes. Replace `Poise-Amber-Dark` with the desired folder name.
 
    ```sh
    mkdir -p ~/.icons
    cp -a Poise-Amber-Dark ~/.icons/
    ```
 
-3. Choose the cursor theme in the desktop settings. In Cinnamon, open **System Settings → Themes → Mouse Pointer**. In GNOME, use **GNOME Tweaks**.
+2. Choose the cursor theme in the desktop settings. In Cinnamon, open **System Settings → Themes → Mouse Pointer**. In GNOME, use **GNOME Tweaks**.
 
-If the default pointer remains, check the installed theme. For Poise Amber Dark, `~/.icons/Poise-Amber-Dark/index.theme` should exist and `cursors/left_ptr` inside the theme should link to `default`. Some Xcursor builds skip `~/.local/share/icons/`.
-
-#### Windows
+### Windows
 
 Extract `*_Windows_X.Y.Z.zip` and run `install.cmd` from the desired theme folder. The installer applies the scheme to the current account without administrator rights. Run `uninstall.cmd` to remove the scheme. Removing the active scheme restores the Windows defaults.
+
+### macOS
+
+Install [Mousecape](https://github.com/alexzielenski/Mousecape/releases), extract `*_macOS_X.Y.Z.zip` and open the desired `.cape` file. Right-click the imported theme and choose **Apply**. For automatic activation at login, choose **Mousecape → Install Helper Tool**.
+
+## Usage
+
+### Updates and removal
 
 <details>
 <summary>Windows upgrades and recovery</summary>
@@ -124,15 +146,19 @@ The installer rolls back changes to the registration, active scheme and cursor f
 
 </details>
 
-#### macOS
-
-Install [Mousecape](https://github.com/alexzielenski/Mousecape/releases), extract `*_macOS_X.Y.Z.zip` and open the desired `.cape` file. Right-click the imported theme and choose **Apply**. For automatic activation at login, choose **Mousecape → Install Helper Tool**.
-
 macOS 26 may require a [compatible Mousecape build](https://github.com/alexzielenski/Mousecape/issues/287). If two copies appear after an update, apply the new version before removing the old copy.
 
-### Build
+### Troubleshooting
+
+If the default pointer remains, check the installed theme. For Poise Amber Dark, `~/.icons/Poise-Amber-Dark/index.theme` should exist and `cursors/left_ptr` inside the theme should link to `default`. Some Xcursor builds skip `~/.local/share/icons/`.
+
+## Development
+
+### Requirements
 
 Run from the repository root with Python 3.11+ and Inkscape. Use `--inkscape` to specify the executable if needed (`inkscape.com` on Windows).
+
+### Build
 
 ```sh
 python -m pip install -r Source/requirements.txt
@@ -145,6 +171,12 @@ python -m Source.build --edition poise --output Builds
 
 The [palettes](Source/palettes.toml) share the same [SVG artwork](Source/Artwork/) within each edition. Legacy stores only the shapes that differ from Original. The [theme configuration](Source/theme.toml) defines sizes and role mappings for the [Linux](Source/Platforms/linux.py), [Windows](Source/Platforms/windows.py) and [macOS](Source/Platforms/macos.py) builders.
 
+### Verification
+
+Each push to `release` [builds and checks all nine archives](.github/workflows/build.yml). Both products share the version and build number in `Source/theme.toml`.
+
+After the checks pass, tag the verified commit with `Future/X.Y.Z` for Original and Legacy (six archives) or `Poise/X.Y.Z` for Poise (three archives). The version must match the manifest. The [draft workflow](.github/workflows/draft.yml) reuses the checked packages from that commit. Release notes, publication and the **Latest** designation require manual review.
+
 ## Branches
 
 | Branch | Purpose |
@@ -152,11 +184,9 @@ The [palettes](Source/palettes.toml) share the same [SVG artwork](Source/Artwork
 | `main` | Main development branch |
 | `release` | Release builds and platform checks |
 
-Each push to `release` [builds and checks all nine archives](.github/workflows/build.yml). Both products share the version and build number in [`Source/theme.toml`](Source/theme.toml).
+## Credits and licenses
 
-After the checks pass, tag the verified commit with `Future/X.Y.Z` for Original and Legacy (six archives) or `Poise/X.Y.Z` for Poise (three archives). The version must match the manifest. The [draft workflow](.github/workflows/draft.yml) reuses the checked packages from that commit. Release notes, publication and the **Latest** designation require manual review.
-
-## Credits
+Both collections are distributed under the [GNU GPL 3.0](LICENSE).
 
 - **Poise** · Designed and developed by Constantine Travkin.\
   [NOTICE](Source/Artwork/Poise/NOTICE)
